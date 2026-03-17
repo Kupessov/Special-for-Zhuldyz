@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Для Жұлдыз 🌟</title>
+<style>
+html, body {
+  margin:0;
+  padding:0;
+  font-family: Arial, sans-serif;
+  overflow:hidden;
+  height:100%;
+}
+
+.slide {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  box-sizing:border-box;
+  background:#fff;
+  transition: opacity 0.5s ease;
+  opacity:0;
+  pointer-events:none;
+}
+
+.slide.active {
+  opacity:1;
+  pointer-events:auto;
+}
+
+.tulips {
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:nowrap;
+  margin-top:20px;
+}
+
+.tulip {
+  flex:1;
+  max-width:140px;
+  text-align:center;
+}
+
+svg {
+  width:80px;
+  height:110px;
+}
+
+button {
+  position:fixed;
+  bottom:20px;
+  background:#444;
+  color:#fff;
+  border:none;
+  padding:10px 15px;
+  font-size:16px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#prev{left:10px;}
+#next{right:10px;}
+</style>
+</head>
+<body>
+
+<div class="slide active" style="background: linear-gradient(to bottom, #0c1a2c, #1a2e4c); color:#fff;">
+  <h1>Для Жұлдыз 🌟</h1>
+  <p>Жұлдыз — это звезда…<br>И среди всех огней именно твой свет<br>кажется самым тёплым и настоящим.<br><br>И, честно говоря, его хочется видеть всё чаще…</p>
+</div>
+
+<div class="slide" style="background:#f7e5c0;">
+  <p>С наступлением весны и 22 Наурыза!<br>Пусть каждый день приносит тепло и радость, как первые тюльпаны, распускающиеся на солнце.<br>Желаю счастья, улыбок и ярких моментов в этом новом сезоне!</p>
+</div>
+
+<div class="slide" style="background:#d8f0ed;">
+  <div class="tulips">
+    <div class="tulip">
+      <svg viewBox="0 0 64 64">
+        <ellipse cx="32" cy="25" rx="15" ry="20" fill="pink"/>
+        <rect x="31" y="45" width="2" height="20" fill="green"/>
+      </svg>
+      <p>Розовый тюльпан — нежность, романтика и первые искренние чувства</p>
+    </div>
+    <div class="tulip">
+      <svg viewBox="0 0 64 64">
+        <ellipse cx="32" cy="25" rx="15" ry="20" fill="white"/>
+        <rect x="31" y="45" width="2" height="20" fill="green"/>
+      </svg>
+      <p>Белый тюльпан — чистота, искренность и лёгкость души</p>
+    </div>
+    <div class="tulip">
+      <svg viewBox="0 0 64 64">
+        <ellipse cx="32" cy="25" rx="15" ry="20" fill="yellow"/>
+        <rect x="31" y="45" width="2" height="20" fill="green"/>
+      </svg>
+      <p>Жёлтый тюльпан — радость, тепло и энергия весны</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="background:#c6f7d0;">
+  <p>Надеюсь, тебе понравилось…  
+
+И я смог подарить тебе немного  
+весеннего настроения  
+
+И, возможно,  
+чуть больше поводов улыбнуться 🙂  
+
+И закрыть один из твоих гештальтов 🤗</p>
+</div>
+
+<button id="prev">◀ Назад</button>
+<button id="next">Вперёд ▶</button>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function showSlide(index){
+  if(index < 0) index = 0;
+  if(index >= slides.length) index = slides.length - 1;
+  slides.forEach((s,i)=>{
+    s.classList.toggle('active', i===index);
+  });
+  current = index;
+}
+
+document.getElementById('prev').onclick = () => showSlide(current-1);
+document.getElementById('next').onclick = () => showSlide(current+1);
+
+// свайпы
+let startY = 0;
+document.addEventListener('touchstart', e => startY = e.touches[0].clientY);
+document.addEventListener('touchend', e => {
+  let endY = e.changedTouches[0].clientY;
+  if(startY - endY > 50) showSlide(current+1);
+  if(endY - startY > 50) showSlide(current-1);
+});
+
+// первый показ
+showSlide(0);
+</script>
+
+</body>
+</html>
